@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "type": "providers",
+  "slug": "gemini",
+  "name": "gemini",
+  "displayName": "Google Gemini",
+  "version": "1.0.0",
+  "category": "cloud-llm",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "system_only",
+  "description": "Official Google Gemini OpenAI-compatible provider supporting Gemini 2.5 Pro, Gemini 2.5 Flash, and Gemini 2.5 Flash-Lite with long-context coding.",
+  "providerType": "gemini",
+  "authType": "bearer",
+  "defaultBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "efforts": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "defaultModels": [
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "isDefault": true
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "isDefault": false
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "name": "Gemini 2.5 Flash-Lite",
+      "isDefault": false
+    }
+  ],
+  "tierDefaults": {
+    "reasoning": {
+      "model": "gemini-2.5-pro",
+      "effort": "high"
+    },
+    "coding": {
+      "model": "gemini-2.5-pro",
+      "effort": "medium"
+    },
+    "fast": {
+      "model": "gemini-2.5-flash",
+      "effort": "low"
+    }
+  },
+  "entry": "adapter.cjs",
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/gemini#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/gemini/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/gemini.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/gemini"
+  }
+}
