@@ -26,10 +26,14 @@ function buildRequest(input) {
   const key = String(input.apiKey || '').trim();
   if (key) headers['Authorization'] = `Bearer ${key}`;
 
+  const normEffort = String(input.effort || '').trim().toLowerCase();
+  const validEffort = ['low', 'medium', 'high'].includes(normEffort) ? normEffort : '';
+
   const body = {
     model: input.model,
     stream: input.stream !== false,
     ...(Number(input.maxTokens) > 0 ? { max_tokens: Number(input.maxTokens) } : {}),
+    ...(validEffort ? { reasoning_effort: validEffort } : {}),
     ...(input.tools && input.tools.length > 0 ? { tools: input.tools, tool_choice: 'auto' } : {}),
     messages: input.messages,
   };
